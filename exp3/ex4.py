@@ -1,0 +1,16 @@
+tup=(8,1,3,4,5,2)
+print("original tuple:",tup)
+print("third element:",tup[2])
+print("index of 4 is:",tup.index(4))
+print("occurrences of 2:",tup.count(2))
+tup1=("karan",[1,2,3])
+string1,list1=tup1
+print(f"unpacked: string={string1},list={list1}")
+list2=[10,20,30,40,50]
+tup2=tuple(list2)
+print("converted to tuple:",tup2)
+list_val=list(tup2)
+print("converted list",list_val)
+fruit=('apple','banana','cherry','banana','apple')
+print("index of first banana:",fruit.index("banana"))
+print("occurrences of apple:",fruit.count("apple"))

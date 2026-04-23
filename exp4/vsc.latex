@@ -1,0 +1,208 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{AYUR-FAM: Personalized Ayurvedic-Modern Diet Planning System}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Document begins
+\begin{document}
+
+% Title
+\begin{center}
+    {\Large\bfseries AYUR-FAM: Personalized Ayurvedic-Modern Diet Planning System}
+\end{center}
+
+% Introduction
+\section*{Introduction}
+AYUR-FAM is a digital solution designed to integrate ancient Ayurvedic wisdom with modern nutritional science, delivering fast, personalized, and consistent diet plans. It addresses challenges such as manual errors, generic advice, and resource limitations in rural clinics, offering a scalable, offline-capable web application. This document outlines the patient inputs, progress tracking, workflow, and tool selection within a \$400 budget, prepared as of 12:59 AM IST on Monday, September 01, 2025.
+
+% Patient Inputs
+\section*{Patient Inputs}
+AYUR-FAM collects comprehensive data during intake to tailor diet plans to individual needs:
+
+\begin{itemize}[leftmargin=*]
+    \item[\textbf{Demographics}]
+    \begin{itemize}
+        \item Name
+        \item Age
+        \item Gender
+        \item Height
+        \item Weight
+        \item BMI (calculated)
+    \end{itemize}
+
+    \item[\textbf{Vitals}]
+    \begin{itemize}
+        \item Blood Pressure (BP)
+        \item Pulse
+        \item Blood Sugar Levels
+    \end{itemize}
+
+    \item[\textbf{Ayurvedic Assessment}]
+    \begin{itemize}
+        \item Prakriti (body constitution, e.g., Vata, Pitta, Kapha)
+        \item Vikriti (current imbalance)
+        \item Agni (digestive fire strength, e.g., low, medium, high)
+        \item Ama (presence of toxins)
+    \end{itemize}
+
+    \item[\textbf{Lifestyle \& Habits}]
+    \begin{itemize}
+        \item Sleep patterns (hours, quality)
+        \item Activity level (sedentary, moderate, active)
+        \item Appetite (strong, weak, irregular)
+        \item Thirst levels
+        \item Bowel patterns (frequency, consistency)
+    \end{itemize}
+
+    \item[\textbf{Medical History}]
+    \begin{itemize}
+        \item Comorbidities (e.g., diabetes, hypertension, acidity)
+        \item Ongoing medications
+    \end{itemize}
+
+    \item[\textbf{Preferences}]
+    \begin{itemize}
+        \item Veg/Non-Veg status
+        \item Cultural/regional food habits (e.g., South Indian rice-based)
+        \item Likes/dislikes
+        \item Meal timing preferences
+    \end{itemize}
+
+    \item[\textbf{Allergies \& Restrictions}]
+    \begin{itemize}
+        \item Food allergies (e.g., nuts, dairy)
+        \item Intolerances (e.g., lactose, gluten)
+        \item Drug-food contraindications
+    \end{itemize}
+\end{itemize}
+
+Inputs are gathered via multilingual (Tamil/English) forms or voice input, with offline caching via Progressive Web Apps (PWAs).
+
+% Progress Tracking
+\section*{Progress Tracking}
+Progress is monitored to ensure adherence and health improvements, with adjustments made iteratively:
+
+\begin{itemize}[leftmargin=*]
+    \item[\textbf{Symptom Logs}]
+    \begin{itemize}
+        \item Digestion, sleep quality, appetite, bowel patterns
+    \end{itemize}
+
+    \item[\textbf{Weight \& Vitals Trends}]
+    \begin{itemize}
+        \item Weight, BMI, BP, blood sugar over time
+    \end{itemize}
+
+    \item[\textbf{Adherence Check-Ins}]
+    \begin{itemize}
+        \item Percentage of plan followed (e.g., 80\%), tracked via reminders or app
+    \end{itemize}
+
+    \item[\textbf{Bowel/Water Intake Logs}]
+    \begin{itemize}
+        \item Daily water consumption, bowel movement details
+    \end{itemize}
+
+    \item[\textbf{Seasonal \& Regional Adjustments}]
+    \begin{itemize}
+        \item Auto-tweaks based on weather (e.g., cooling foods in summer) or region
+    \end{itemize}
+
+    \item[\textbf{Reporting \& Analytics}]
+    \begin{itemize}
+        \item Adherence summaries
+        \item Clinical reports (weight/BMI, nutrient adequacy)
+        \item Operational analytics (patient volumes, common recipes)
+        \item Research mode (de-identified cohort data)
+    \end{itemize}
+\end{itemize}
+
+Tracking occurs through scheduled check-ins, patient self-logging, and clinician dashboards, with a dynamic Color Ring Indicator (green = balanced, yellow = mild imbalance, red = high imbalance).
+
+% Web Workflow
+\section*{Web Workflow}
+The AYUR-FAM web application follows a structured workflow to deliver and refine diet plans:
+
+\subsection*{Schema Text Format of Workflow}
+\begin{verbatim}
+[Start]
+  |
+[Patient Intake]
+  - Inputs: Demographics, Vitals, Ayurvedic Assessment, Lifestyle, Medical History, Preferences, Allergies
+  - Method: Multilingual Forms/Voice, Offline PWA
+  |
+[Food & Recipe Database Access]
+  - Filters: Prakriti/Vikriti, Allergies, Preferences, Season
+  - Data: Name, Portions, Nutrients, Rasa, Virya, Dosha
+  |
+[Auto Plan Generation]
+  - Rules: Dosha Balance, Clinical Conditions, Swaps
+  - Output: Meal Slots, Portions, Notes, Color Ring
+  |
+[Clinician Review?]
+  - Yes -> [Clinician Tweaks]
+    - Adjust: Substitutions, Prep Notes
+  - No -> [Patient-Facing Diet Chart Delivery]
+  |
+[Patient-Facing Diet Chart Delivery]
+  - Output: PDF (Meal Plan, Visuals, Rationale, QR Code)
+  - Delivery: Download, WhatsApp, App View
+  |
+[Follow-Up & Progress Tracking]
+  - Logs: Symptoms, Weight, Adherence, Bowel/Water
+  - Analysis: Trends, Color Ring Update, Seasonal Tweaks
+  - Reports: Adherence, Clinical, Analytics
+  |
+[Adjustment Needed?]
+  - Yes -> [Update Loop] -> Back to [Auto Plan Generation]
+  - No -> [End]
+[End]
+\end{verbatim}
+
+- Notes: Offline mode via PWA, multilingual support, scalable to multi-center use.
+
+% Tool Selection
+\section*{Tool Selection for Web Development}
+With a \$400 budget, the following no-code/low-code tools are recommended for building the web application:
+
+\subsection*{Tool Comparison Table}
+\begin{center}
+    \begin{tabular}{|l|l|l|l|l|}
+        \hline
+        \textbf{Tool} & \textbf{Features for AYUR-FAM} & \textbf{Free Tier Limits} & \textbf{Paid Plan Cost (Annual)} & \textbf{Fits \$400 Budget?} \\ \hline
+        Webflow & CMS for databases, forms, logic flows, PDFs, QR & 2 pages, 50 CMS items, 50 submits & \$168 (Basic), \$348 (Standard) & Yes (\$168) \\ \hline
+        Adalo & Databases, forms, tracking, web publish & 200 records, no web publish & \$432 (Starter) & Near (\$432) \\ \hline
+        Glide & Spreadsheet-based, offline PWAs & 100 users, 25k rows & \~\$1,800 (Team) & No \\ \hline
+        Strikingly & Forms, embeds, memberships & 500 MB, 5 GB bandwidth & \$192 (Pro) & Yes (\$192) \\ \hline
+        Bubble & Databases, workflows, user auth & Basic testing & \~\$348 (Starter) & Yes (\$348) \\ \hline
+    \end{tabular}
+\end{center}
+
+\subsection*{Recommended Approach}
+- \textbf{Tool}: Use Webflow (\$168/year) or Strikingly (\$192/year) for core features (forms, database, PDF export).  
+- \textbf{Implementation}:  
+  - Import food/recipe data via CSV.  
+  - Build intake forms and plan generator with conditional logic.  
+  - Enable PWA for offline use.  
+  - Add domain (\~\$10-25/year) and QR/email integrations (free via Zapier).  
+- \textbf{Total Cost}: \~\$178-217/year, well under \$400.  
+- \textbf{Alternative}: Free React.js + Node.js stack with \~\$50/year hosting if coding is viable.
+
+% Conclusion
+\section*{Conclusion}
+AYUR-FAM leverages patient inputs, robust progress tracking, and a streamlined web workflow to bridge Ayurveda and modern nutrition. With tools like Webflow or Strikingly, it can be developed within a \$400 budget, offering a scalable, practical solution for clinics and patients as of 12:59 AM IST on Monday, September 01, 2025.
+
+\end{document}
